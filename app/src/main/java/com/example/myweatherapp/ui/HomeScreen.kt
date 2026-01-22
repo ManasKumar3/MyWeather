@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.myweatherapp.R
 import com.example.myweatherapp.api.WeatherViewModel
-import kotlinx.coroutines.flow.combine
 
 @Composable
 fun HomeScreen(

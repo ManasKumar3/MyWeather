@@ -17,8 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.rememberNavController
 import com.example.myweatherapp.api.WeatherViewModel
 import com.example.myweatherapp.ui.HomeScreen
+import com.example.myweatherapp.ui.Nav
 import com.example.myweatherapp.ui.theme.MyWeatherAppTheme
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -63,7 +66,9 @@ class MainActivity : ComponentActivity() {
             val weatherViewModel = ViewModelProvider(this)[WeatherViewModel::class.java]
 
             MyWeatherAppTheme {
-                HomeScreen(
+                val navController = rememberNavController()
+                Nav(
+                    navController = navController,
                     viewModel = weatherViewModel,
                     userLocation = currentLocation
                 )
